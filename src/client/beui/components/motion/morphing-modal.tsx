@@ -132,7 +132,7 @@ export function MorphingModal({
             // The layer itself never takes pointer events, so it carries
             // `inert` alone rather than the gate's pointer-events value.
             <div
-              inert={!isPresent ? "" : undefined}
+              inert={!isPresent}
               className={cn(
                 "pointer-events-none fixed inset-4 z-[80] flex justify-center",
                 placement === "bottom" ? "items-end pb-4" : "items-center",
@@ -219,7 +219,7 @@ export function MorphingModal({
                         {({ isPresent: viewPresent }) => (
                           // The outgoing view stays for its exit; inert keeps
                           // the trap and assistive technology on the incoming one.
-                          <div inert={!viewPresent ? "" : undefined}>{children}</div>
+                          <div inert={!viewPresent}>{children}</div>
                         )}
                       </PresenceGate>
                     </motion.div>

@@ -4,10 +4,13 @@
     "rootDir": ".",
     "outDir": ".test-build",
     "declaration": false,
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "jsx": "react",
-    "jsxFactory": "h",
-    "jsxFragmentFactory": "Fragment"
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
   },
   "include": [
     "src/host/**/*.ts",

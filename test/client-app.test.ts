@@ -169,7 +169,7 @@ test('the dashboard mounts, fetches stats, renders data, and refreshes on demand
   }) as unknown as typeof fetch
 
   const { createRoot } = await import('react-dom/client')
-  const { act } = await import('react-dom/test-utils')
+  const { act } = await import('react')
   const { Dashboard } = await import('../src/client/App.js')
   setLanguage('en')
 

@@ -773,6 +773,14 @@ div:has(> .tdb-footer-action) {
 .tdb-footer-action:hover {
   background: var(--dsw-alias-interactive-bg-hover, var(--dsw-alias-bg-layer-2, #f5f6f8));
 }
+.tdb-footer-action--active {
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary, #4f6ef7) 13%, transparent);
+  color: var(--dsw-alias-brand-primary, #4f6ef7);
+  font-weight: 600;
+}
+.tdb-footer-action--active:hover {
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary, #4f6ef7) 18%, transparent);
+}
 .tdb-footer-action:focus-visible {
   outline: 2px solid color-mix(in srgb, var(--dsw-alias-brand-primary, #4f6ef7) 55%, transparent);
   outline-offset: 1px;

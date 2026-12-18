@@ -43,7 +43,7 @@ test('the beUI select opens a listbox and reports the chosen value', async () =>
   dom.window.matchMedia = media
 
   const { createRoot } = await import('react-dom/client')
-  const { act } = await import('react-dom/test-utils')
+  const { act } = await import('react')
   const container = dom.window.document.createElement('div')
   dom.window.document.body.append(container)
   const root = createRoot(container)

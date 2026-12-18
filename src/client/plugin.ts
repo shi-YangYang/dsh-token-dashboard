@@ -1,6 +1,6 @@
 /** Browser entry: a sidebar-footer entry and its main panel. */
 
-import { createElement as h, Fragment } from 'react'
+import { createElement as h, Fragment, useSyncExternalStore } from 'react'
 
 import { Dashboard } from './App.js'
 import { ChartIcon } from './icons.js'
@@ -63,8 +63,13 @@ export default function createPlugin(): ClientPlugin {
         ...(canOpen ? { onOpenSession: openSession } : {}),
       })))
 
+      const panelInfo = ctx.layout.panelInfo
+      const subscribePanels = panelInfo?.subscribe ?? (() => () => {})
+      const activePanel = panelInfo?.getSnapshot ?? (() => null)
+
       const FooterEntry = (owner: { wide?: boolean } = {}): unknown => {
         const language = useLanguage()
+        const active = useSyncExternalStore(subscribePanels, () => activePanel()?.activePanelId ?? null, () => null) === PANEL_ID
         const wide = owner.wide !== false
         const label = (language === 'zh' ? zh : en)['panel.title'] ?? 'Token usage'
         return h(Fragment, {},
@@ -72,8 +77,9 @@ export default function createPlugin(): ClientPlugin {
           h('button', {
             key: 'tdb-footer-button',
             type: 'button',
-            className: `tdb-footer-action${wide ? '' : ' tdb-footer-action--rail'}`,
+            className: `tdb-footer-action${wide ? '' : ' tdb-footer-action--rail'}${active ? ' tdb-footer-action--active' : ''}`,
             'aria-label': label,
+            'aria-current': active ? 'page' : undefined,
             title: label,
             onClick: () => {
               try {

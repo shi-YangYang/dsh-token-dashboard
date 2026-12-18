@@ -9,16 +9,15 @@ export function formatNumber(value: number, locale?: string): string {
 /** Compact token count for cards and axes: 12.4K, 3.1M, 1.2B. */
 export function formatCompact(value: number, locale?: string): string {
   if (!Number.isFinite(value) || value === 0) return '0'
-  if (Math.abs(value) < 1_000) return formatNumber(value, locale)
-  try {
-    return new Intl.NumberFormat(locale, {
-      notation: 'compact',
-      compactDisplay: 'short',
-      maximumFractionDigits: value >= 1_000_000 ? 2 : 1,
-    }).format(value)
-  } catch {
-    return formatNumber(value, locale)
-  }
+  const absolute = Math.abs(value)
+  if (absolute < 1_000) return formatNumber(value, locale)
+  const [divisor, suffix] = absolute >= 1_000_000_000
+    ? [1_000_000_000, 'B']
+    : absolute >= 1_000_000
+      ? [1_000_000, 'M']
+      : [1_000, 'K']
+  const compact = Number((value / divisor).toFixed(divisor === 1_000 ? 1 : 2))
+  return `${compact}${suffix}`
 }
 
 /** Ratio in [0,1] rendered as a percentage. */

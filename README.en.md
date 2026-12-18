@@ -11,7 +11,7 @@
 <p align="center">A local-first Cordis plugin that turns local DSH session history into a native dashboard.</p>
 
 <p align="center">
-  <img alt="DSH 0.2.1-rc.3" src="https://img.shields.io/badge/DSH-0.2.1--rc.3-4F6EF7?style=flat-square" />
+  <img alt="DSH 0.3.0-rc.4" src="https://img.shields.io/badge/DSH-0.3.0--rc.4-4F6EF7?style=flat-square" />
   <img alt="Cordis plugin" src="https://img.shields.io/badge/Cordis-plugin-2B3FB8?style=flat-square" />
   <img alt="Node 22.18+" src="https://img.shields.io/badge/Node-%E2%89%A522.18-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
   <img alt="TypeScript 5.9" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" />
@@ -53,7 +53,8 @@ The package name is **`@shi-yangyang/dsh-token-dashboard`**. For now, build from
 
 ### Requirements
 
-- A DeepSeek Harness installation with the Web UI. Verified on DSH Desktop `0.2.1-rc.3` (Cordis `4.0.5`).
+- A DeepSeek Harness installation with the Web UI, **0.3.0-rc.4 or a compatible 0.3.x**. Verified on DSH Desktop `0.3.0-rc.4`.
+- The Client uses the host-provided React 19; React 18 hosts are no longer supported.
 - Node.js **22.18 or newer** and `pnpm` when building from source.
 
 ### Build

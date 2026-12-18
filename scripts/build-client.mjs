@@ -34,7 +34,7 @@ const result = await build({
   format: 'cjs',
   platform: 'browser',
   target: ['chrome110'],
-  external: ['react'],
+  external: ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client'],
   jsx: 'transform',
   jsxFactory: 'h',
   jsxFragment: 'Fragment',

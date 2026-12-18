@@ -11,7 +11,7 @@
 <p align="center">一个本地优先的 Cordis 插件，把本地 DSH 会话历史变成原生看板。</p>
 
 <p align="center">
-  <img alt="DSH 0.2.1-rc.3" src="https://img.shields.io/badge/DSH-0.2.1--rc.3-4F6EF7?style=flat-square" />
+  <img alt="DSH 0.3.0-rc.4" src="https://img.shields.io/badge/DSH-0.3.0--rc.4-4F6EF7?style=flat-square" />
   <img alt="Cordis 插件" src="https://img.shields.io/badge/Cordis-plugin-2B3FB8?style=flat-square" />
   <img alt="Node 22.18+" src="https://img.shields.io/badge/Node-%E2%89%A522.18-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
   <img alt="TypeScript 5.9" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" />
@@ -53,7 +53,8 @@ Host 端通过官方 `sessionPersistence` 服务读取会话日志，并使用�
 
 ### 环境要求
 
-- 可运行 Web UI 的 DeepSeek Harness。已在 DSH Desktop `0.2.1-rc.3`（Cordis `4.0.5`）验证。
+- 可运行 Web UI 的 DeepSeek Harness **0.3.0-rc.4 或兼容的 0.3.x**。已在 DSH Desktop `0.3.0-rc.4` 验证。
+- Client 使用宿主提供的 React 19，不再支持 React 18 宿主。
 - 从源码构建需要 Node.js **22.18 或更高版本** 和 `pnpm`。
 
 ### 构建

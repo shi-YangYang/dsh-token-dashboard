@@ -73,8 +73,16 @@ export interface UiWorkspaceLike {
   openSession?(target: string): void
 }
 
+export interface PanelInfoLike {
+  activePanelId: string | null
+}
+
 export interface LayoutLike {
   selectPanel(panelId: string | null): void
+  panelInfo?: {
+    getSnapshot: () => PanelInfoLike
+    subscribe: (listener: () => void) => () => void
+  }
 }
 
 /** Pick an `Intl` locale from the host's active locale id. */

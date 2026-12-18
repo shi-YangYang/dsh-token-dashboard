@@ -20,7 +20,7 @@ export interface PresenceGateRenderProps {
    * drops the subtree from focus order, from tab order and from the
    * accessibility tree — an exiting dialog is not a dialog you can still type
    * into. A layer that never takes pointer events (a wrapper that only centres
-   * the panel) takes `inert={!isPresent ? "" : undefined}` alone, so its own
+   * the panel) takes `inert={!isPresent}` alone, so its own
    * `pointer-events-none` is not overwritten.
    */
   gate: {
