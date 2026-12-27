@@ -96,11 +96,16 @@ export interface SessionQueryLike {
 export interface WorkspaceLike {
   readonly id?: string
   readonly title?: string
+  /** DSH <= 0.3.0-c-r4 field; 0.4+ keeps directories in environments. */
   readonly path?: string
+  readonly defaultEnvironmentId?: string
 }
 
 export interface WorkspaceRegistryLike {
   list(): readonly WorkspaceLike[]
+  environments?: {
+    mainDirectory(id: string): string | undefined
+  }
 }
 
 /** The Host connection gate. */

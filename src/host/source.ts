@@ -57,9 +57,14 @@ export function createDshSource(access: HostServiceAccess): AggregatorSource {
   function refreshWorkspaces(): void {
     const next = new Map<string, string>()
     try {
-      for (const workspace of access.workspaces()?.list() ?? []) {
-        if (typeof workspace.path === 'string' && typeof workspace.title === 'string' && workspace.title.trim() !== '') {
-          next.set(trimTrailingSeparators(workspace.path), workspace.title)
+      const registry = access.workspaces()
+      for (const workspace of registry?.list() ?? []) {
+        let directory = typeof workspace.path === 'string' ? workspace.path : undefined
+        if ((directory === undefined || directory === '') && typeof workspace.defaultEnvironmentId === 'string') {
+          directory = registry?.environments?.mainDirectory(workspace.defaultEnvironmentId)
+        }
+        if (typeof directory === 'string' && directory !== '' && typeof workspace.title === 'string' && workspace.title.trim() !== '') {
+          next.set(trimTrailingSeparators(directory), workspace.title)
         }
       }
     } catch {

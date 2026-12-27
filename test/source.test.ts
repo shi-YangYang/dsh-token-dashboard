@@ -38,7 +38,13 @@ test('list merges persisted and live sessions, with the live view winning', asyn
     sessions: () => ({ list: () => [live], get: id => (id === 'live-1' ? live : undefined) }),
     sessionQuery: () => undefined,
     workspaces: () => ({
-      list: () => [{ path: '/tmp/project-a', title: 'Workspace A' }],
+      list: () => [
+        { path: '/tmp/project-a', title: 'Workspace A' },
+        { title: 'Workspace B', defaultEnvironmentId: 'env-b' },
+      ],
+      environments: {
+        mainDirectory: id => id === 'env-b' ? '/tmp/project-b' : undefined,
+      },
     }),
   })
 
@@ -49,6 +55,7 @@ test('list merges persisted and live sessions, with the live view winning', asyn
   assert.equal(liveDescriptor?.seq, 2)
   assert.equal(liveDescriptor?.revision, 'rev-2')
   assert.equal(source.projectLabel?.('/tmp/project-a'), 'Workspace A')
+  assert.equal(source.projectLabel?.('/tmp/project-b'), 'Workspace B')
   assert.equal(source.projectLabel?.('/tmp/other'), 'other')
   assert.equal(source.projectLabel?.(undefined), '')
 })
