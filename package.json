@@ -72,7 +72,7 @@
   "homepage": "https://github.com/shi-YangYang/dsh-token-dashboard#readme",
   "engines": {
     "node": ">=22.18",
-    "dsh": "^0.4.0-rc.1"
+    "dsh": "^0.4.0-rc.2"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
